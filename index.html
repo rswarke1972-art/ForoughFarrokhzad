@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Forough Farrokhzad - Iranian Poet and Revolutionary Voice. Explore her life, poetry, and enduring legacy.">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Forough Farrokhzad | Persian Poetry Archive</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-rose">🌹</div>
+            <h1 class="loading-title">Forough Farrokhzad</h1>
+            <div class="loading-verse">
+                <p class="persian-text">«من باز خواهم گشت»</p>
+                <p class="translation-text">"I will return again"</p>
+            </div>
+            <p class="loading-text">Entering the poetic archive...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container">
+        
+        <!-- Home Screen -->
+        <section id="home-screen" class="screen active">
+            <div class="home-background">
+                <div class="ink-wash"></div>
+                <div class="rose-petals"></div>
+                <div class="parchment-texture"></div>
+            </div>
+            
+            <div class="home-content">
+                <div class="home-hero">
+                    <div class="poet-icon">🌹</div>
+                    <h1 class="home-title">Forough Farrokhzad</h1>
+                    <p class="home-tagline">فروغ فرخزاد</p>
+                    <p class="home-subtitle">Iranian Poet • Revolutionary Voice • Timeless Legacy</p>
+                </div>
+                
+                <div class="home-buttons">
+                    <button id="btn-biography" class="btn btn-primary btn-large">
+                        <span class="btn-icon">📖</span>
+                        <span class="btn-text">Biography</span>
+                    </button>
+                    
+                    <button id="btn-poems" class="btn btn-secondary">
+                        <span class="btn-icon">✒️</span>
+                        <span class="btn-text">Poems</span>
+                    </button>
+                    
+                    <button id="btn-books" class="btn btn-secondary">
+                        <span class="btn-icon">📚</span>
+                        <span class="btn-text">Books</span>
+                    </button>
+                    
+                    <button id="btn-quotes" class="btn btn-secondary">
+                        <span class="btn-icon">💬</span>
+                        <span class="btn-text">Quotes</span>
+                    </button>
+                    
+                    <button id="btn-timeline" class="btn btn-secondary">
+                        <span class="btn-icon">📜</span>
+                        <span class="btn-text">Timeline</span>
+                    </button>
+                    
+                    <button id="btn-gallery" class="btn btn-secondary">
+                        <span class="btn-icon">🖼️</span>
+                        <span class="btn-text">Gallery</span>
+                    </button>
+                    
+                    <button id="btn-audio" class="btn btn-secondary">
+                        <span class="btn-icon">🎧</span>
+                        <span class="btn-text">Audio Reading</span>
+                    </button>
+                    
+                    <button id="btn-legacy" class="btn btn-secondary">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">Legacy</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biography Screen -->
+        <section id="biography-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-biography-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Biography</h2>
+            </div>
+            
+            <div class="biography-content">
+                <div id="biography-text" class="biography-text"></div>
+                
+                <div class="reading-progress">
+                    <div class="progress-bar">
+                        <div id="biography-progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span id="biography-progress-text" class="progress-text">0%</span>
+                </div>
+                
+                <div class="reading-controls">
+                    <button id="btn-bio-tts" class="btn btn-icon" title="Read Aloud">🔊</button>
+                    <button id="btn-bio-pause" class="btn btn-icon" title="Pause">⏸️</button>
+                    <button id="btn-bio-resume" class="btn btn-icon" title="Resume">▶️</button>
+                    <button id="btn-bio-stop" class="btn btn-icon" title="Stop">⏹️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Poems Screen -->
+        <section id="poems-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-poems-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Poems</h2>
+            </div>
+            
+            <div class="poems-content">
+                <div class="search-bar">
+                    <input type="text" id="poems-search" placeholder="Search poems..." class="search-input">
+                    <span class="search-icon">🔍</span>
+                </div>
+                
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">All</button>
+                    <button class="category-tab" data-category="love">Love</button>
+                    <button class="category-tab" data-category="freedom">Freedom</button>
+                    <button class="category-tab" data-category="woman">Woman</button>
+                    <button class="category-tab" data-category="death">Death</button>
+                </div>
+                
+                <div id="poems-list" class="poems-list"></div>
+            </div>
+        </section>
+
+        <!-- Poem Reader Screen -->
+        <section id="reader-screen" class="screen">
+            <div class="reader-header">
+                <button id="btn-reader-back" class="btn btn-back">← Back</button>
+                <h2 id="reader-title" class="reader-title">Poem Title</h2>
+            </div>
+            
+            <div class="reader-content">
+                <div id="poem-text" class="poem-text"></div>
+                
+                <div class="reading-progress">
+                    <div class="progress-bar">
+                        <div id="reader-progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span id="reader-progress-text" class="progress-text">0%</span>
+                </div>
+                
+                <div class="reading-controls">
+                    <button id="btn-reader-tts" class="btn btn-icon" title="Read Aloud">🔊</button>
+                    <button id="btn-reader-pause" class="btn btn-icon" title="Pause">⏸️</button>
+                    <button id="btn-reader-resume" class="btn btn-icon" title="Resume">▶️</button>
+                    <button id="btn-reader-stop" class="btn btn-icon" title="Stop">⏹️</button>
+                    <button id="btn-reader-bookmark" class="btn btn-icon" title="Bookmark">🔖</button>
+                    <button id="btn-reader-share" class="btn btn-icon" title="Share">📤</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Screen -->
+        <section id="books-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-books-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Books</h2>
+            </div>
+            
+            <div class="books-content">
+                <div id="books-list" class="books-list"></div>
+            </div>
+        </section>
+
+        <!-- Quotes Screen -->
+        <section id="quotes-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-quotes-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Quotes</h2>
+            </div>
+            
+            <div class="quotes-content">
+                <div id="quotes-container" class="quotes-container"></div>
+                <button id="btn-random-quote" class="btn btn-primary">Random Quote</button>
+            </div>
+        </section>
+
+        <!-- Timeline Screen -->
+        <section id="timeline-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-timeline-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Timeline</h2>
+            </div>
+            
+            <div class="timeline-content">
+                <div id="timeline-container" class="timeline-container"></div>
+            </div>
+        </section>
+
+        <!-- Gallery Screen -->
+        <section id="gallery-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-gallery-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Gallery</h2>
+            </div>
+            
+            <div class="gallery-content">
+                <div id="gallery-grid" class="gallery-grid"></div>
+            </div>
+        </section>
+
+        <!-- Audio Reading Screen -->
+        <section id="audio-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-audio-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Audio Reading</h2>
+            </div>
+            
+            <div class="audio-content">
+                <div id="audio-player" class="audio-player">
+                    <div class="audio-info">
+                        <h3 id="audio-title">Select a poem</h3>
+                        <p id="audio-poet">Forough Farrokhzad</p>
+                    </div>
+                    
+                    <div class="audio-visualizer">
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                    </div>
+                    
+                    <div class="audio-controls">
+                        <button id="btn-audio-prev" class="btn btn-icon">⏮️</button>
+                        <button id="btn-audio-play" class="btn btn-icon btn-large">▶️</button>
+                        <button id="btn-audio-next" class="btn btn-icon">⏭️</button>
+                    </div>
+                    
+                    <div class="audio-progress">
+                        <div class="progress-bar">
+                            <div id="audio-progress-fill" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="audio-current-time">0:00</span>
+                            <span>/</span>
+                            <span id="audio-duration">0:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="audio-volume">
+                        <span class="volume-icon">🔊</span>
+                        <input type="range" id="audio-volume-slider" min="0" max="100" value="80" class="volume-slider">
+                    </div>
+                </div>
+                
+                <div id="audio-playlist" class="audio-playlist"></div>
+            </div>
+        </section>
+
+        <!-- Legacy Screen -->
+        <section id="legacy-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-legacy-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Legacy</h2>
+            </div>
+            
+            <div class="legacy-content">
+                <div id="legacy-text" class="legacy-text"></div>
+            </div>
+        </section>
+
+        <!-- Settings Screen -->
+        <section id="settings-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-settings-back" class="btn btn-back">← Back</button>
+                <h2 class="screen-title">Settings</h2>
+            </div>
+            
+            <div class="settings-content">
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <span class="setting-icon">🔊</span>
+                        <span>Text-to-Speech</span>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="setting-tts" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <span class="setting-icon">🎵</span>
+                        <span>Background Music</span>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="setting-music">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <span class="setting-icon">✨</span>
+                        <span>Animations</span>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="setting-animations" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <span class="setting-icon">🌙</span>
+                        <span>Dark Mode</span>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="setting-dark-mode">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <span class="setting-icon">📏</span>
+                        <span>Font Size</span>
+                    </div>
+                    <select id="setting-font-size" class="font-size-select">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+                
+                <div class="setting-section">
+                    <h3>Reading Progress</h3>
+                    <button id="btn-reset-progress" class="btn btn-danger">Reset Reading Progress</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Bar -->
+        <nav id="nav-bar" class="nav-bar">
+            <button id="nav-home" class="nav-item active" data-screen="home-screen">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button id="nav-poems" class="nav-item" data-screen="poems-screen">
+                <span class="nav-icon">✒️</span>
+                <span class="nav-label">Poems</span>
+            </button>
+            <button id="nav-audio" class="nav-item" data-screen="audio-screen">
+                <span class="nav-icon">🎧</span>
+                <span class="nav-label">Audio</span>
+            </button>
+            <button id="nav-settings" class="nav-item" data-screen="settings-screen">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="content.js"></script>
+    <script src="biography.js"></script>
+    <script src="poems.js"></script>
+    <script src="books.js"></script>
+    <script src="quotes.js"></script>
+    <script src="legacy.js"></script>
+    <script src="reader.js"></script>
+    <script src="search.js"></script>
+    <script src="tts.js"></script>
+    <script src="timeline.js"></script>
+    <script src="gallery.js"></script>
+    <script src="audio.js"></script>
+    <script src="settings.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,1426 @@
+/* ============================================
+   FOROUGH FARROKHZAD - Persian Poetry Archive
+   Literary Aesthetic & Mobile-First Design
+   ============================================ */
+
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+    /* Persian Literary Color Palette */
+    --deep-indigo: #1a1a2e;
+    --persian-rose: #c9302c;
+    --soft-rose: #e8d5d5;
+    --antique-white: #f5f0e6;
+    --parchment: #f4e4bc;
+    --ink-black: #2c2c2c;
+    --gold-accent: #d4af37;
+    --sage-green: #8fbc8f;
+    --lavender: #e6e6fa;
+    
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Cormorant Garamond', serif;
+    --font-persian: 'Noto Naskh Arabic', serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.25);
+    --shadow-rose: 0 4px 12px rgba(201, 48, 44, 0.2);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+    
+    /* Z-Index Layers */
+    --z-loading: 9999;
+    --z-modal: 1000;
+    --z-nav: 500;
+    --z-dropdown: 400;
+    --z-content: 100;
+    --z-background: -1;
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --antique-white: #1a1a2e;
+    --parchment: #2a2a3e;
+    --ink-black: #f5f0e6;
+    --soft-rose: #3a3a4e;
+}
+
+/* Font Size Variables */
+body.font-size-small {
+    font-size: 14px;
+}
+
+body.font-size-medium {
+    font-size: 16px;
+}
+
+body.font-size-large {
+    font-size: 18px;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--antique-white);
+    color: var(--ink-black);
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--deep-indigo) 0%, var(--persian-rose) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-loading);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+    color: var(--antique-white);
+}
+
+.loading-rose {
+    font-size: 4rem;
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: var(--spacing-lg);
+}
+
+.loading-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 0 0 20px rgba(245, 240, 230, 0.3);
+}
+
+.loading-verse {
+    margin-bottom: var(--spacing-lg);
+    font-style: italic;
+}
+
+.persian-text {
+    font-family: var(--font-persian);
+    font-size: 1.5rem;
+    direction: rtl;
+    margin-bottom: var(--spacing-sm);
+}
+
+.translation-text {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.loading-text {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ============================================
+   APP CONTAINER
+   ============================================ */
+.app-container {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   SCREENS
+   ============================================ */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* ============================================
+   HOME SCREEN
+   ============================================ */
+.home-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-background);
+    overflow: hidden;
+}
+
+.ink-wash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(201, 48, 44, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
+    animation: drift 60s linear infinite;
+}
+
+.rose-petals {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(ellipse at 10% 20%, rgba(201, 48, 44, 0.05) 0%, transparent 30%),
+        radial-gradient(ellipse at 90% 80%, rgba(201, 48, 44, 0.05) 0%, transparent 30%),
+        radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.parchment-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.02) 2px,
+            rgba(0, 0, 0, 0.02) 4px
+        );
+    opacity: 0.5;
+}
+
+.home-content {
+    position: relative;
+    z-index: var(--z-content);
+    padding: var(--spacing-xl);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.home-hero {
+    margin-bottom: var(--spacing-xxl);
+    animation: slideUp 1s ease;
+}
+
+.poet-icon {
+    font-size: 5rem;
+    margin-bottom: var(--spacing-lg);
+    animation: float 4s ease-in-out infinite;
+}
+
+.home-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--persian-rose);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+}
+
+.home-tagline {
+    font-family: var(--font-persian);
+    font-size: 1.8rem;
+    color: var(--deep-indigo);
+    margin-bottom: var(--spacing-sm);
+    direction: rtl;
+}
+
+.home-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--ink-black);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.home-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    animation: slideUp 1s ease 0.3s backwards;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+    min-height: 48px;
+    min-width: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--persian-rose) 0%, #a02825 100%);
+    color: var(--antique-white);
+    box-shadow: var(--shadow-rose);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(201, 48, 44, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--deep-indigo);
+    border: 2px solid var(--persian-rose);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(201, 48, 44, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 1.2rem;
+}
+
+.btn-back {
+    background: transparent;
+    color: var(--persian-rose);
+    border: 2px solid var(--persian-rose);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.9rem;
+}
+
+.btn-icon {
+    background: transparent;
+    color: var(--persian-rose);
+    border: none;
+    padding: var(--spacing-sm);
+    font-size: 1.5rem;
+    min-width: 44px;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+    color: white;
+    width: 100%;
+}
+
+/* ============================================
+   SCREEN HEADERS
+   ============================================ */
+.screen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, var(--deep-indigo) 0%, var(--persian-rose) 100%);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+}
+
+.screen-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--antique-white);
+}
+
+/* ============================================
+   BIOGRAPHY SCREEN
+   ============================================ */
+.biography-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.biography-text {
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gold-accent);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 2;
+}
+
+.biography-text p {
+    margin-bottom: var(--spacing-md);
+    text-indent: 2em;
+}
+
+.biography-text p:first-child::first-letter {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    float: left;
+    line-height: 1;
+    margin-right: var(--spacing-sm);
+    color: var(--persian-rose);
+}
+
+.reading-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--persian-rose) 0%, var(--gold-accent) 100%);
+    border-radius: var(--radius-sm);
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: var(--persian-rose);
+    min-width: 40px;
+}
+
+.reading-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--antique-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   POEMS SCREEN
+   ============================================ */
+.poems-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-bar {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+.search-input {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    padding-right: 3rem;
+    border: 2px solid var(--gold-accent);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background: var(--antique-white);
+    color: var(--ink-black);
+    transition: border-color var(--transition-normal);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--persian-rose);
+}
+
+.search-icon {
+    position: absolute;
+    right: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+.category-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-tab {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--antique-white);
+    border: 2px solid var(--gold-accent);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink-black);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.category-tab.active,
+.category-tab:hover {
+    background: var(--persian-rose);
+    color: var(--antique-white);
+    border-color: var(--persian-rose);
+}
+
+.poems-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.poem-card {
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--gold-accent);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.poem-card:hover {
+    border-color: var(--persian-rose);
+    box-shadow: var(--shadow-rose);
+    transform: translateY(-2px);
+}
+
+.poem-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--deep-indigo);
+    margin-bottom: var(--spacing-xs);
+}
+
+.poem-card-excerpt {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink-black);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.poem-card-category {
+    font-size: 0.8rem;
+    color: var(--persian-rose);
+    margin-top: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ============================================
+   READER SCREEN
+   ============================================ */
+.reader-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, var(--deep-indigo) 0%, var(--persian-rose) 100%);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+}
+
+.reader-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--antique-white);
+    text-align: center;
+    flex: 1;
+}
+
+.reader-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.poem-text {
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gold-accent);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    line-height: 2.2;
+    text-align: center;
+}
+
+.poem-text p {
+    margin-bottom: var(--spacing-lg);
+}
+
+.poem-text .persian {
+    font-family: var(--font-persian);
+    direction: rtl;
+    font-size: 1.4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.poem-text .translation {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* ============================================
+   BOOKS SCREEN
+   ============================================ */
+.books-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.books-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.book-card {
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--gold-accent);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.book-cover {
+    width: 100px;
+    height: 140px;
+    background: linear-gradient(135deg, var(--deep-indigo) 0%, var(--persian-rose) 100%);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.book-info {
+    flex: 1;
+}
+
+.book-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--deep-indigo);
+    margin-bottom: var(--spacing-xs);
+}
+
+.book-year {
+    font-size: 0.9rem;
+    color: var(--persian-rose);
+    margin-bottom: var(--spacing-sm);
+}
+
+.book-description {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink-black);
+    line-height: 1.6;
+}
+
+/* ============================================
+   QUOTES SCREEN
+   ============================================ */
+.quotes-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.quotes-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.quote-card {
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--persian-rose);
+    position: relative;
+}
+
+.quote-card::before {
+    content: '"';
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--persian-rose);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px;
+    left: var(--spacing-md);
+}
+
+.quote-text {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-lg);
+}
+
+.quote-source {
+    font-size: 0.9rem;
+    color: var(--persian-rose);
+    text-align: right;
+}
+
+/* ============================================
+   TIMELINE SCREEN
+   ============================================ */
+.timeline-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.timeline-container {
+    position: relative;
+    padding-left: var(--spacing-xl);
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--persian-rose), var(--gold-accent));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gold-accent);
+    animation: slideUp 0.5s ease backwards;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    background: var(--persian-rose);
+    border-radius: 50%;
+    border: 3px solid var(--deep-indigo);
+}
+
+.timeline-year {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--persian-rose);
+    margin-bottom: var(--spacing-sm);
+}
+
+.timeline-title {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--deep-indigo);
+    margin-bottom: var(--spacing-sm);
+}
+
+.timeline-description {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-black);
+}
+
+/* ============================================
+   GALLERY SCREEN
+   ============================================ */
+.gallery-content {
+    padding: var(--spacing-lg);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gold-accent);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    overflow: hidden;
+}
+
+.gallery-item:hover {
+    border-color: var(--persian-rose);
+    box-shadow: var(--shadow-rose);
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================================
+   AUDIO SCREEN
+   ============================================ */
+.audio-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.audio-player {
+    background: var(--parchment);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gold-accent);
+    margin-bottom: var(--spacing-xl);
+}
+
+.audio-info {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.audio-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--deep-indigo);
+    margin-bottom: var(--spacing-xs);
+}
+
+.audio-info p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--persian-rose);
+    font-style: italic;
+}
+
+.audio-visualizer {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    height: 60px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.visualizer-bar {
+    width: 8px;
+    background: linear-gradient(to top, var(--persian-rose), var(--gold-accent));
+    border-radius: var(--radius-sm);
+    animation: visualize 0.5s ease-in-out infinite alternate;
+}
+
+.visualizer-bar:nth-child(1) { animation-delay: 0s; }
+.visualizer-bar:nth-child(2) { animation-delay: 0.1s; }
+.visualizer-bar:nth-child(3) { animation-delay: 0.2s; }
+.visualizer-bar:nth-child(4) { animation-delay: 0.3s; }
+.visualizer-bar:nth-child(5) { animation-delay: 0.4s; }
+
+.audio-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.audio-progress {
+    margin-bottom: var(--spacing-lg);
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--spacing-xs);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink-black);
+}
+
+.audio-volume {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.volume-slider {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-sm);
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--persian-rose);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.audio-playlist {
+    background: var(--antique-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.playlist-item {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.playlist-item:hover {
+    background: rgba(201, 48, 44, 0.1);
+}
+
+.playlist-item.active {
+    background: rgba(201, 48, 44, 0.2);
+    border-left: 3px solid var(--persian-rose);
+}
+
+.playlist-title {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--deep-indigo);
+}
+
+/* ============================================
+   LEGACY SCREEN
+   ============================================ */
+.legacy-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.legacy-text {
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gold-accent);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 2;
+}
+
+.legacy-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--persian-rose);
+    margin-bottom: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.legacy-text h3:first-child {
+    margin-top: 0;
+}
+
+.legacy-text p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   SETTINGS SCREEN
+   ============================================ */
+.settings-content {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gold-accent);
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--ink-black);
+}
+
+.setting-icon {
+    font-size: 1.5rem;
+}
+
+.font-size-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--gold-accent);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background: var(--antique-white);
+    color: var(--ink-black);
+}
+
+/* Toggle Switch */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 56px;
+    height: 28px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--ink-black);
+    transition: var(--transition-normal);
+    border-radius: 28px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: var(--transition-normal);
+    border-radius: 50%;
+}
+
+.toggle input:checked + .toggle-slider {
+    background-color: var(--persian-rose);
+}
+
+.toggle input:checked + .toggle-slider:before {
+    transform: translateX(28px);
+}
+
+.setting-section {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.setting-section h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--deep-indigo);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ============================================
+   NAVIGATION BAR
+   ============================================ */
+.nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--deep-indigo) 0%, var(--persian-rose) 100%);
+    display: flex;
+    justify-content: space-around;
+    padding: var(--spacing-sm) 0;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+    z-index: var(--z-nav);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    border: none;
+    color: var(--antique-white);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    min-width: 60px;
+    touch-action: manipulation;
+}
+
+.nav-item:active {
+    transform: scale(0.95);
+}
+
+.nav-item.active {
+    color: var(--gold-accent);
+}
+
+.nav-icon {
+    font-size: 1.5rem;
+}
+
+.nav-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes visualize {
+    from {
+        height: 20px;
+    }
+    to {
+        height: 60px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Extra Small Devices (320px) */
+@media (max-width: 359px) {
+    :root {
+        --spacing-xs: 0.4rem;
+        --spacing-sm: 0.6rem;
+        --spacing-md: 0.8rem;
+        --spacing-lg: 1.2rem;
+        --spacing-xl: 1.6rem;
+        --spacing-xxl: 2.4rem;
+    }
+    
+    .home-title {
+        font-size: 2rem;
+    }
+    
+    .home-tagline {
+        font-size: 1.5rem;
+    }
+    
+    .poet-icon {
+        font-size: 4rem;
+    }
+    
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.95rem;
+    }
+    
+    .screen-title,
+    .reader-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* Small Devices (360px - 412px) */
+@media (min-width: 360px) and (max-width: 412px) {
+    .home-title {
+        font-size: 2.3rem;
+    }
+    
+    .poet-icon {
+        font-size: 4.5rem;
+    }
+}
+
+/* Medium Devices (Tablets) */
+@media (min-width: 768px) {
+    .home-content {
+        max-width: 700px;
+    }
+    
+    .home-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .home-buttons .btn {
+        flex: 1 1 calc(50% - var(--spacing-md));
+        min-width: 200px;
+    }
+    
+    .biography-content,
+    .poems-content,
+    .books-content,
+    .quotes-content,
+    .timeline-content,
+    .gallery-content,
+    .audio-content,
+    .legacy-content,
+    .settings-content {
+        max-width: 700px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+/* Large Devices (Desktop) */
+@media (min-width: 1024px) {
+    .home-content {
+        max-width: 800px;
+    }
+    
+    .home-title {
+        font-size: 3rem;
+    }
+    
+    .home-tagline {
+        font-size: 2rem;
+    }
+    
+    .poet-icon {
+        font-size: 6rem;
+    }
+    
+    .biography-content,
+    .poems-content,
+    .books-content,
+    .quotes-content,
+    .timeline-content,
+    .gallery-content,
+    .audio-content,
+    .legacy-content,
+    .settings-content {
+        max-width: 800px;
+    }
+    
+    .nav-bar {
+        max-width: 400px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus Styles */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--persian-rose);
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --persian-rose: #FF0000;
+        --deep-indigo: #000000;
+        --antique-white: #FFFFFF;
+        --ink-black: #000000;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    .nav-bar,
+    .loading-screen,
+    .btn-back,
+    .btn-icon,
+    .reading-controls,
+    .audio-visualizer,
+    .audio-controls {
+        display: none;
+    }
+    
+    .screen {
+        display: block !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .poem-text,
+    .biography-text,
+    .legacy-text {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}
